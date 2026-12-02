@@ -1,153 +1,189 @@
-# BÁO CÁO: COMPOSITION OVER INHERITANCE
+# Assignment: Composition over Inheritance
 
-> **Họ và tên:** Ngô Huy Mạnh Tùng  
-> **Lớp:** 25CTT2  
-> **MSSV:** 25120152  
-> **Môn học:** Lập trình hướng đối tượng (OOP)
+## Objective
 
----
+Research and understand the principle **Composition over Inheritance** in Object-Oriented Programming (OOP).
 
-## PHẦN 1 – KHÁI NIỆM CƠ BẢN (Đã hoàn thiện)
+The goal is to understand the differences between inheritance and composition, why composition is often preferred, and when each approach is appropriate.
 
-### 1. Kế thừa (Inheritance)
+Your research must include practical examples and real design scenarios, not just theoretical explanations.
 
-**Kế thừa là gì?**  
-Hãy tưởng tượng bạn sinh ra trong một gia đình tỷ phú và được thừa hưởng một gia sản khổng lồ. Bạn có sẵn mọi thứ trong tay mà không cần phải bắt đầu từ con số không, không cần phải vất vả khởi nghiệp hay tích lũy tài sản.Trong lập trình hướng đối tượng, **kế thừa (inheritance)** hoạt động theo nguyên lý y hệt như vậy. Nó cho phép ta tạo ra một lớp mới (gọi là **lớp dẫn xuất** - derived class) dựa trên một lớp đã có (gọi là **lớp cơ sở** - base class). Lớp dẫn xuất sẽ thừa hưởng toàn bộ thuộc tính và phương thức của lớp đã có, đồng thời còn có thể bổ sung thêm những thuộc tính và phương thức riêng.
+## Rules for Using AI and Working Independently
 
-**Kế thừa giải quyết vấn đề gì?**  
-Mục đích chính của kế thừa là **tái sử dụng mã nguồn** (code reuse), tuân theo nguyên lý **DRY (Don't Repeat Yourself)**. Thay vì copy-paste những đoạn code giống hệt nhau ở nhiều nơi, ta gom các thuộc tính và phương thức dùng chung đó vào một **lớp cơ sở (base class)**. Các lớp con chỉ cần kế thừa lớp cơ sở này là có thể sử dụng lại chúng mà không phải viết lại. Cách làm này giúp tiết kiệm thời gian lập trình và việc bảo trì, sửa đổi sau này sẽ trở nên dễ dàng hơn.
+You may use AI tools (ChatGPT, Claude, Copilot, etc.) to help you learn, but the analysis and conclusions must be yours.
 
-**Ví dụ:** Ta có lớp `Engineer` (Kỹ sư) và `Manager` (Quản lý) là hai trường hợp đặc biệt của lớp `Employee` (Nhân viên). Cả hai lớp này đều cần có các thuộc tính như `name`, `role`, `base_salary` và các phương thức như `getName()`, `getRole()`. Thay vì phải định nghĩa lại toàn bộ những thành phần này ở cả hai lớp, ta chỉ cần đặt chúng vào lớp `Employee` và để `Engineer`, `Manager` kế thừa lại. Nhờ vậy, nếu sau này công ty muốn thêm thuộc tính `department` (phòng ban) cho toàn bộ nhân viên, ta cũng chỉ cần sửa ở duy nhất lớp `Employee`. 
+**Good uses of AI**
+- Explaining a concept you don't understand, then checking it against a real reference.
+- Asking for feedback on a draft *you* wrote ("what is unclear or missing?").
+- Fixing grammar or translation of text you wrote.
+- Helping with compiler errors, build setup, or boilerplate code that you then read, understand, and adapt.
 
-**Ưu và nhược điểm:**
-- **Ưu điểm:** Tái sử dụng mã nguồn cực nhanh. Hỗ trợ tính đa hình (polymorphism) mạnh mẽ, cho phép ta thao tác trên một mảng các đối tượng lớp cha nhưng thực thi hành vi cụ thể của lớp con (thông qua hàm ảo - virtual functions). Hỗ trợ tính mô-đun (modularity).
-- **Nhược điểm:** Sự gắn kết chặt chẽ (Tight coupling). Cuốn _C++ Coding Standards_ đã cảnh báo rằng kế thừa là mối quan hệ ràng buộc chặt thứ hai trong C++ (chỉ sau friend). Khi lớp cha thay đổi, lớp con có thể bị "gãy" theo (Fragile Base Class Problem). Ngoài ra, nó dễ bị lạm dụng, tạo ra những cây phân cấp sâu và phức tạp.
-    
+**Not acceptable**
+- Submitting AI-generated text as your own analysis, especially for Part 4 and Part 5. **Part 5 must be written in your own words.**
+- Having AI write all of your code or all of your report and pasting it in.
+- Using references you have not opened yourself. AI tools often invent books, papers, and links. Fake references count as academic misconduct.
+- Copying from, sharing with, or letting another student copy your report or code. Discussing ideas is fine; the written report, the code, and the examples must be your own.
 
-**Mối quan hệ IS-A (Là một):**  
-Theo cuốn _C++ Primer Plus_, kế thừa công khai (public inheritance) chỉ thực sự đúng khi tồn tại mối quan hệ **"Là một" (IS-A)**.
+**Your responsibilities**
+1. **Check everything AI tells you.** AI makes confident mistakes about design patterns. You are responsible for every statement and line of code you submit.
+2. **Run your code.** Do not submit code you have never compiled and run.
+3. **Disclose your AI use.** Add a short *AI Use Statement* at the end of your report (see Submission Requirements). If you did not use AI, say so.
+4. **Be ready to explain.** Some students will be asked, after submission, to explain their design and make a small change to their code in a short (5-10 minute) oral check. If you cannot explain your own work, the related sections may receive no credit.
 
-- **Đúng:** Chuối (`Banana`) **là một** loại trái cây (`Fruit`). Nó có cân nặng, calo và có thêm chỉ số vỏ chuối.
-    
-- **Sai:** Bữa trưa (`Lunch`) **có** một quả `Fruit`, nhưng bữa trưa **không phải là** trái cây. Đừng cho `Lunch` kế thừa `Fruit` chỉ để chứa quả táo bên trong!
-    
-- **Sai:** Luật sư (`Lawyer`) không phải là cá mập (`Shark`), dù người ta hay ví von thế.
-    
+Disclosed and sensible AI use will not be penalized. Hidden AI use, fake references, and copied work will.
 
-Tóm lại, đừng dùng kế thừa cho các quan hệ "có một" (HAS-A), "được triển khai bằng" (is-implemented-as) hay "sử dụng" (uses-a).
+## Part 1 – Fundamental Concepts
 
----
+Research and explain the following topics:
 
-### 2. Thành phần (Composition)
+1. **Inheritance**
+   - What is inheritance?
+   - What problems does it solve?
+   - What are its advantages and disadvantages?
+   - Explain IS-A relationships.
 
-**Composition là gì?**  
-Nếu Kế thừa là "sinh ra từ", thì Composition (quan hệ thành phần/hợp thành) là **"lắp ghép"**. Đây là cách thiết kế mà trong đó một lớp chứa một đối tượng của lớp khác làm thành viên dữ liệu. Thay vì kế thừa, lớp mới "sở hữu" một đối tượng và sử dụng nó để hoàn thành công việc.
+2. **Composition**
+   - What is composition?
+   - How does it differ from inheritance?
+   - Explain HAS-A relationships.
+   - How does composition support code reuse?
 
-Trong code C++, nó đơn giản chỉ là việc khai báo một biến thành viên có kiểu dữ liệu là một lớp khác, chứ không phải dùng dấu `:` để kế thừa. Ví dụ: Một chiếc xe hơi (`Car`) **có một** động cơ (`Engine`). Bạn lắp động cơ vào xe, chứ chiếc xe không phải là động cơ.
+3. **Composition vs. Inheritance**
+   - Compare the two approaches in terms of:
+     - Code reuse
+     - Coupling
+     - Flexibility
+     - Extensibility
+     - Maintainability
+     - Testing
+   - Present this comparison as **one table**, with a short justification in each cell (not just "better" or "worse").
 
-**Composition khác Inheritance như thế nào?**  
-Sự khác biệt lớn nhất nằm ở bản chất quan hệ và cách tái sử dụng:
+4. **Composition over Inheritance**
+   - What does this principle mean?
+   - Why is it recommended?
+   - What problems does it attempt to prevent?
+   - Does it mean inheritance should never be used?
 
-- **Inheritance (IS-A):** Lớp con _là_ lớp cha. Kế thừa toàn bộ (White-box reuse). Không thể loại bỏ những thứ không cần thiết.
-    
-- **Composition (HAS-A):** Lớp chứa _có_ lớp thành phần. Nó chỉ dùng những gì cần dùng (Black-box reuse).
-    
+Explain in your own words and cite your sources. Pasted definitions will receive low marks.
 
-Composition linh hoạt hơn rất nhiều vì bạn có thể dễ dàng "tháo" thành phần cũ và "lắp" thành phần mới (miễn là chúng cùng giao diện) mà không làm ảnh hưởng đến bản chất của lớp chứa.
+## Part 2 – Practical Examples
 
-**Quan hệ HAS-A (Có một):**  
-Theo _C++ Primer Plus_, HAS-A nghĩa là "có một". Lớp A có một đối tượng của lớp B bên trong nó.
+Find or develop at least **three practical examples** demonstrating inheritance and composition.
 
-- Lớp `Lunch` có thành viên `Fruit fruit;` -> Bữa trưa có một loại trái cây.
-    
-- Lớp `Stack` (ngăn xếp) có thành viên `Array arr;` -> Ngăn xếp dùng mảng để lưu trữ.  
-    Điều quan trọng: Lớp chứa **không kế thừa** giao diện của lớp thành phần. Nó chỉ dùng những gì cần thiết, giúp che giấu đi chi tiết triển khai bên trong.
-    
+For each example:
 
-**Composition hỗ trợ tái sử dụng mã như thế nào?**  
-Composition là một "bậc thầy" về tái sử dụng. Bạn không cần viết lại code của `Array`, chỉ cần khai báo một biến `Array` bên trong `Stack`. Điều tuyệt vời là bạn có thể thay đổi "ruột" của `Stack` bất cứ lúc nào (ví dụ chuyển từ `Array` sang `LinkedList`) mà giao diện bên ngoài (các hàm push, pop) vẫn giữ nguyên. Code vừa linh hoạt, vừa dễ bảo trì, lại vừa tái sử dụng được những lớp đã được kiểm thử kỹ càng.
+1. Describe the business scenario or problem.
+2. Present a possible inheritance-based design.
+3. Explain its limitations or potential problems.
+4. Present an alternative composition-based design.
+5. Compare the two designs and explain why one is more appropriate.
 
----
+Possible scenarios:
 
-### 3. So sánh Composition và Inheritance
+- Payment methods: Credit Card, Debit Card, QR Payment, Cash.
+- Vehicles: Cars, Motorcycles, Electric Vehicles.
+- Employees: Full-time, Part-time, Contractors.
+- Notification systems: Email, SMS, Push Notifications.
+- Game characters: Different movement, attack, and defense behaviors.
+- File storage: Local Storage, Cloud Storage, Database Storage.
 
-|Tiêu chí|Kế thừa (Inheritance)|Thành phần (Composition)|
-|---|---|---|
-|**Tái sử dụng mã (Code Reuse)**|Tái sử dụng trực tiếp (White-box). Lớp con thừa hưởng ngay mọi thứ, kể cả những thứ không cần thiết.|Tái sử dụng gián tiếp (Black-box). Lớp chứa chỉ gọi những phương thức cần thiết của thành phần.|
-|**Độ gắn kết (Coupling)**|Gắn kết rất chặt. Lớp con phụ thuộc sâu sắc vào cấu trúc bên trong của lớp cha. Cha đổi, con dễ "gãy".|Gắn kết lỏng lẻo. Lớp chứa chỉ quan tâm đến giao diện (interface) của thành phần, không cần biết "ruột" của nó.|
-|**Tính linh hoạt (Flexibility)**|Kém. Quan hệ cha-con được quyết định lúc biên dịch (compile-time) và không thể thay đổi lúc chạy.|Rất linh hoạt. Có thể thay thế, nâng cấp đối tượng thành viên ngay lúc chương trình đang chạy (runtime).|
-|**Khả năng mở rộng (Extensibility)**|Mở rộng theo chiều dọc: Tạo ra các lớp con ngày càng sâu, dễ dẫn đến bùng nổ lớp.|Mở rộng theo chiều ngang: Thêm hoặc thay thế các thành phần mà không cần đụng vào code cũ.|
-|**Khả năng bảo trì (Maintainability)**|Khó bảo trì nếu cây phân cấp quá sâu. Sửa lỗi ở lớp cha có thể kéo theo hàng loạt lỗi ở lớp con.|Dễ bảo trì hơn. Vì các lớp được tách biệt (decoupled), sửa lỗi ở lớp thành phần ít ảnh hưởng đến lớp chứa.|
-|**Kiểm thử (Testing)**|Khó cô lập. Muốn test lớp con, đôi khi phải "giả lập" (mock) cả lớp cha và môi trường của nó.|Dễ cô lập. Dễ dàng tạo ra các đối tượng giả (mock objects) để test lớp chứa mà không cần quan tâm đến logic thật của lớp thành phần.|
+You may choose your own scenarios.
 
----
+At least one example must include actual source code.
 
-### 4. Nguyên lý "Composition over Inheritance"
+To keep reports original, the three examples must be from **different domains**, and **at least one must be your own scenario** (not from the list above). In the example with source code, the program must print your name and student ID when it runs, and the report must include the **real console output**.
 
-**Nguyên lý này nghĩa là gì?**  
-Đây là một trong những nguyên lý thiết kế phần mềm kinh điển nhất, được Sutter và Alexandrescu đúc kết thành **Item 34** trong cuốn _C++ Coding Standards_: **"Prefer composition to inheritance"** (Ưu tiên thành phần hơn kế thừa). Nó không phải là một luật cấm đoán, mà là một lời khuyên chiến lược: Khi thiết kế, hãy mặc định nghĩ đến việc lắp ghép các đối tượng (Composition) trước, và chỉ dùng Kế thừa khi thực sự cần thiết.
+## Part 3 – Design Problems and Refactoring
 
-**Tại sao nó lại được khuyên dùng?**  
-Bởi vì Kế thừa là một mối quan hệ cứng nhắc và ràng buộc. Ngay khi bạn viết `class Con : public Cha`, bạn đã ký một "khế ước" vĩnh viễn: Lớp Con phải chấp nhận toàn bộ giao diện của lớp Cha. Nếu sau này lớp Cha thay đổi, lớp Con có thể sụp đổ theo. Composition thì "dễ thở" hơn nhiều. Nó cho phép bạn thay đổi "nội tạng" của đối tượng một cách linh hoạt mà không ảnh hưởng đến giao diện bên ngoài.
+Study situations where inheritance can lead to poor software design.
 
-**Nó ngăn chặn những vấn đề gì?**
+Discuss at least three of the following:
 
-1. **Lạm dụng kế thừa sai mục đích:** Dùng Kế thừa cho các quan hệ không phải IS-A (ví dụ: cho `Lunch` kế thừa `Fruit`). Điều này tạo ra những lớp chứa đầy các phương thức vô nghĩa.
-    
-2. **Cây phân cấp quá sâu (Deep hierarchies):** Hệ thống lớp trở nên đồ sộ, rối rắm, cực kỳ khó đọc và khó gỡ lỗi.
-    
-3. **Sự phụ thuộc chặt chẽ (Tight coupling):** Tạo ra hiệu ứng domino. Chỉ cần sửa một dòng code ở lớp tổ tiên cũng đủ làm sập toàn bộ hệ thống con bên dưới.
-    
+- Deep inheritance hierarchies.
+- Fragile Base Class Problem.
+- Tight coupling between parent and child classes.
+- Inappropriate IS-A relationships.
+- Subclass explosion caused by combining multiple independent features.
+- Liskov Substitution Principle violations.
+- Difficulty changing behavior at runtime.
 
-**Có phải Kế thừa không bao giờ nên được dùng?**  
-**Hoàn toàn không!** Kế thừa vẫn là một công cụ tuyệt vời. Cuốn _C++ Coding Standards_ (Item 37) nhấn mạnh: _"Public inheritance is substitutability. Inherit, not to reuse, but to be reused."_ (Kế thừa công khai là sự thay thế. Hãy kế thừa không phải để tái sử dụng, mà để được tái sử dụng).
+For at least one problem:
 
-Bạn **nên** dùng Kế thừa khi:
+1. Present a problematic design using inheritance.
+2. Explain why the design is problematic (show evidence, for example a failing test, a behavior that breaks after a base-class change, or the number of subclasses needed).
+3. Refactor it using composition.
+4. Explain how the new design improves the original one, and mention at least one thing that became harder or more verbose.
 
-- Quan hệ **IS-A** thực sự đúng đắn (ví dụ: `XeHoi` là một `PhuongTienGiaoThong`).
-    
-- Bạn cần sử dụng **Tính đa hình (Polymorphism)**. Ví dụ, bạn có một danh sách các `PhuongTienGiaoThong`, và bạn muốn gọi hàm `diChuyen()` mà không cần quan tâm đó là xe hơi, xe đạp hay máy bay. Lúc này, kế thừa + hàm ảo là vũ khí bắt buộc.
-    
-- Lớp cha được thiết kế cẩn thận, có hợp đồng rõ ràng (documented) để tránh Fragile Base Class.
-    
+Include source code and a class diagram where appropriate.
 
-Tuy nhiên, nếu mục đích chỉ là "tái sử dụng code" đơn thuần, hãy mạnh dạn chọn Composition.
+You may reuse a Part 2 example for the refactoring, but explain the problem in more depth than you did in Part 2.
 
----
+## Part 4 – Critical Thinking and Trade-offs
 
-## PHẦN 2 – VÍ DỤ THỰC TẾ (Khung để bạn điền)
+Research and discuss the following questions:
 
----
+1. Is composition always better than inheritance? Why or why not?
+2. What are the disadvantages of composition?
+3. Can excessive composition make a design unnecessarily complicated?
+4. When is inheritance a good design choice?
+5. How does composition relate to the Strategy and Decorator design patterns?
+6. How does composition help follow the Open/Closed Principle and Dependency Inversion Principle?
 
-## PHẦN 3 – VẤN ĐỀ THIẾT KẾ VÀ REFACTORING 
+Provide examples to support your arguments.
 
----
+## Part 5 – Personal Conclusion
 
-## PHẦN 4 – TƯ DUY PHẢN BIỆN VÀ TRADE-OFFS 
+Based on your research, answer:
 
----
+- What are the most important lessons you learned?
+- What signs would make you reconsider an inheritance-based design?
+- What guidelines would you follow when deciding between inheritance and composition?
 
-## PHẦN 5 – KẾT LUẬN CÁ NHÂN 
+Your conclusion should reflect your own understanding rather than simply repeat definitions from references. Mention at least one specific moment from *this* assignment (a bug, a surprise, a decision you changed, or something a reference or AI tool got wrong). **This part must be written without AI.**
 
----
+## Submission Requirements
 
-## TÀI LIỆU THAM KHẢO
+Submit a report in PDF format (recommended length: 12-25 pages) containing:
 
-**[1]** Sutter, H., & Alexandrescu, A. (2004). _C++ Coding Standards: 101 Rules, Guidelines, and Best Practices_. Addison-Wesley Professional. ISBN: 0-321-11358-6.  
+- Fundamental concepts and research.
+- Practical examples and comparisons.
+- Source code for relevant examples.
+- Class diagrams where appropriate.
+- Critical analysis and personal conclusions.
+- References and sources.
+- **AI Use Statement** (see below).
 
-**[2]** Prata, S. (2012). _C++ Primer Plus_ (6th ed.). Addison-Wesley Professional. ISBN: 978-0-321-77640-2.  
+Also submit the **source code** (a ZIP or a repository link) with a short `README` explaining how to build and run it. Each source file should start with a comment containing your name and student ID. Working in a Git repository is encouraged; several commits over several days show your progress.
 
-**[3]** Iglberger, K. (2022). _C++ Software Design: Design Principles and Patterns for High-Quality Software_. O'Reilly Media. ISBN: 978-1098113162.  
+Use clear section headings that match the Parts and numbering in this document, so your answers are easy to find.
 
-**[4]** Meyers, S. (2005). _Effective C++: 55 Specific Ways to Improve Your Programs and Designs_ (3rd ed.). Addison-Wesley Professional. ISBN: 0-321-33487-6.  
+**References:** list at least 6 sources, including at least 2 authoritative ones (for example, the *Design Patterns* book, *Effective Java*, or official language documentation). For each, give the author, title, year, and URL or ISBN, and cite it in the text, e.g. [3].
 
-**[5]** Grimm, R. (2022). _C++ Core Guidelines Explained: Best Practices for Modern C++_. Addison-Wesley Professional. ISBN: 978-0136875673.  
+**AI Use Statement (put at the end of the report):**
 
----
+```
+I used / did not use AI tools for this assignment.
+Tools used: ____________________
+How I used them (1-3 sentences): ____________________
+I checked all references and ran all submitted code. Part 5 is my own writing.
+Name / Student ID / Date:
+```
 
-## AI USE STATEMENT
+Source code must be readable and include enough explanation to understand the design decisions.
 
-Em có dùng AI trong bài tập này
-Công cụ sử dụng: Deepseek và NotebookLM
-Cách sử dụng: Em dùng NotebookLM để tra cứu nhanh các khái niệm trong các tài liệu, deepseek để giúp chỉnh sửa lại câu văn và định dạng.
-Tên / MSSV / Ngày nộp: Ngô Huy Mạnh Tùng / 25120152 / [Ngày nộp]
+You may use C++, Java, C#, or another OOP language.
+
+**Important:** Do not simply claim that composition is better than inheritance. Explain the actual design problems, trade-offs, and reasons behind your choices.
+
+## Evaluation Criteria
+
+| Criteria | Weight |
+|---|---:|
+| Understanding of fundamental concepts | 20% |
+| Quality and relevance of practical examples | 25% |
+| Analysis of design problems and refactoring | 25% |
+| Critical thinking and understanding of trade-offs (Parts 4 and 5) | 20% |
+| Report quality and references | 10% |
+| **Total** | **100%** |
+
+Marks may be reduced for code that does not run, output that does not match the report, missing or fake references, a missing AI Use Statement, or work you cannot explain in the oral check.
