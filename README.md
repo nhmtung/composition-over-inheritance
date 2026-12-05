@@ -9,7 +9,6 @@
 Composition-over-inheritance/
 ├── Composition_over_inheritance_assignment.md   # Assignment specification
 ├── Report.md                                    # Main report
-├── Part2_Draft.md                               # Part 2: Practical Examples draft
 ├── Makefile                                     # Build & run automation
 ├── README.md                                    # Project documentation
 ├── docs/                                        # Reference materials
